@@ -63,6 +63,8 @@ export interface Day {
 export interface Week {
   year: number;
   week: number;
+  /** The day the bases are made, e.g. "Thursday". Defaults to "Sunday". */
+  prepDay?: string;
   /** e.g. "Sunday 11 to Saturday 17 October" */
   dates: string;
   lede: string;

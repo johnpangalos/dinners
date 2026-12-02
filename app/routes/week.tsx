@@ -1,8 +1,9 @@
+import { useEffect, useRef, useState } from "react";
 import { data } from "react-router";
 
 import type { Route } from "./+types/week";
 import { Rich } from "~/components/rich";
-import { DAY_KEYS, type Base, type Day, type DayKey, type ListItem, type Uses } from "~/lib/week";
+import { type Base, type Day, type DayKey, type ListItem, type Uses } from "~/lib/week";
 import { getWeek, listWeeks } from "~/weeks";
 
 const SHORT: Record<DayKey, string> = {
@@ -29,9 +30,17 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
   const { slug, week, weeks } = loaderData;
   const { bases } = week;
   const outDays = new Set(week.days.filter((d) => d.out).map((d) => d.key));
+  // Columns follow the plan's own day order, so a week can start on any day.
+  const dayKeys = week.days.map((d) => d.key);
+  const prepDay = week.prepDay ?? "Sunday";
+
+  const toc: TocItem[] = [
+    { id: "prep", label: `${prepDay} prep` },
+    ...week.days.map((d) => ({ id: d.key, day: SHORT[d.key], label: d.title, out: Boolean(d.out) })),
+  ];
 
   return (
-    <>
+    <div className="page">
       <header className="top">
         <p className="eyebrow">
           Week {week.week} · {week.dates}
@@ -51,15 +60,7 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
         </div>
       </header>
 
-      <nav className="days" aria-label="Jump to a day">
-        <a href="#reuse">Reuse</a>
-        <a href="#prep">Prep</a>
-        {week.days.map((d) => (
-          <a key={d.key} href={`#${d.key}`} className={d.out ? "out" : undefined}>
-            {SHORT[d.key]}
-          </a>
-        ))}
-      </nav>
+      <Toc items={toc} />
 
       <main>
         <section id="reuse" aria-labelledby="reuse-h">
@@ -73,7 +74,7 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
                   <th scope="col" style={{ textAlign: "left" }}>
                     Item
                   </th>
-                  {DAY_KEYS.map((k) =>
+                  {dayKeys.map((k) =>
                     outDays.has(k) ? (
                       <th key={k} scope="col" className="out">
                         {SHORT[k]}
@@ -89,14 +90,14 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
               </thead>
               <tbody>
                 <tr className="group">
-                  <th colSpan={8}>Made on Sunday</th>
+                  <th colSpan={8}>Made on {prepDay}</th>
                 </tr>
                 {bases.map((b) => (
                   <tr key={b.id} className={`c-${b.color}`}>
                     <th scope="row">
                       <a href={`#b-${b.id}`}>{b.name}</a>
                     </th>
-                    <UseCells uses={b.uses} outDays={outDays} />
+                    <UseCells uses={b.uses} dayKeys={dayKeys} outDays={outDays} />
                   </tr>
                 ))}
                 <tr className="group">
@@ -105,7 +106,7 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
                 {week.fresh.map((f) => (
                   <tr key={f.name} className="c-slate">
                     <th scope="row">{f.name}</th>
-                    <UseCells uses={f.uses} outDays={outDays} ring />
+                    <UseCells uses={f.uses} dayKeys={dayKeys} outDays={outDays} ring />
                   </tr>
                 ))}
               </tbody>
@@ -115,7 +116,7 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
 
         <section id="prep" aria-labelledby="prep-h">
           <p className="kicker">{week.prep.kicker}</p>
-          <h2 id="prep-h">Sunday prep</h2>
+          <h2 id="prep-h">{prepDay} prep</h2>
           <p>{week.prep.intro}</p>
 
           <div className="bases">
@@ -196,12 +197,117 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
           </p>
         )}
       </footer>
+    </div>
+  );
+}
+
+interface TocItem {
+  id: string;
+  label: string;
+  /** Short day name shown before the label, e.g. "Thu". */
+  day?: string;
+  out?: boolean;
+}
+
+/**
+ * Documentation-style "Skip to a day" navigation. On wide screens it's a sticky
+ * list beside the content; on phones it's a sticky bar that names the current
+ * section and opens into the same list.
+ */
+function Toc({ items }: { items: TocItem[] }) {
+  const active = useActiveSection(items.map((i) => i.id));
+  const menu = useRef<HTMLDetailsElement>(null);
+  const current = items.find((i) => i.id === active);
+
+  const list = (
+    <ol className="toc-list">
+      {items.map((i) => (
+        <li key={i.id}>
+          <a
+            href={`#${i.id}`}
+            className={[i.id === active && "active", i.out && "out"].filter(Boolean).join(" ") || undefined}
+            aria-current={i.id === active ? "location" : undefined}
+          >
+            {i.day && <span className="toc-day">{i.day}</span>}
+            <span className="toc-label">{i.label}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+
+  return (
+    <>
+      <nav className="toc-side" aria-label="Skip to a day">
+        <p className="toc-title">Skip to a day</p>
+        {list}
+      </nav>
+      <details
+        className="toc-bar"
+        ref={menu}
+        onClick={(e) => {
+          if ((e.target as Element).closest("a") && menu.current) menu.current.open = false;
+        }}
+      >
+        <summary>
+          <span className="toc-title">Skip to a day</span>
+          {current && (
+            <span className="toc-current">
+              {current.day ? `${current.day} · ${current.label}` : current.label}
+            </span>
+          )}
+        </summary>
+        <nav aria-label="Skip to a day">{list}</nav>
+      </details>
     </>
   );
 }
 
-function UseCells({ uses, outDays, ring }: { uses: Uses; outDays: Set<DayKey>; ring?: boolean }) {
-  return DAY_KEYS.map((k) => {
+/** The id of the last section whose top has scrolled past the sticky bar, if any. */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState<string | undefined>(undefined);
+  const key = ids.join(",");
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current: string | undefined;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 120) current = id;
+      }
+      // At the very bottom, the last short section can't reach the top.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = ids[ids.length - 1];
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return active;
+}
+
+function UseCells({
+  uses,
+  dayKeys,
+  outDays,
+  ring,
+}: {
+  uses: Uses;
+  dayKeys: DayKey[];
+  outDays: Set<DayKey>;
+  ring?: boolean;
+}) {
+  return dayKeys.map((k) => {
     const use = uses[k];
     return (
       <td key={k} className={outDays.has(k) ? "out" : undefined}>
