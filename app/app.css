@@ -1,6 +1,6 @@
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 
-/* Layout: one readable kitchen column; sticky day strip; each Sunday base has its own colour that follows it through the week */
+/* Layout: one readable kitchen column; "On this page" nav; each Sunday base has its own colour that follows it through the week */
 :root {
   --bg: #f4f5ef;
   --surface: #ffffff;
@@ -56,21 +56,65 @@ h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 700; letter-spacing: -.
 .who.you { background: var(--vegan); }
 .who.family { background: var(--family); }
 
-/* Day strip */
-.days {
+/* On this page: sticky bar on phones, sidebar on wide screens (like documentation sites) */
+.page { display: grid; grid-template-columns: minmax(0, 1fr); }
+.toc-title { margin: 0; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.toc-list { list-style: none; margin: 0; padding: 0; display: grid; border-left: 1px solid var(--line); }
+.toc-list a {
+  display: flex; gap: 8px; align-items: baseline;
+  margin-left: -1px; padding: 5px 0 5px 14px; border-left: 2px solid transparent;
+  color: var(--muted); text-decoration: none; font-size: .92rem; line-height: 1.35;
+}
+.toc-list a:hover { color: var(--ink); border-left-color: var(--line); }
+.toc-list a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 700; }
+.toc-list a.out .toc-label { font-style: italic; }
+.toc-day { flex: none; width: 2.2em; font-family: var(--font-display); font-weight: 600; color: var(--ink); }
+.toc-list a.active .toc-day { color: inherit; }
+.toc-label { min-width: 0; }
+
+.toc-side { display: none; }
+.toc-bar {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
   background: var(--bg); border-bottom: 1px solid var(--line);
-  margin-inline: -16px; padding: 10px 16px;
-  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  margin-inline: -16px; padding: 0 16px;
 }
-.days::-webkit-scrollbar { display: none; }
-.days a {
-  flex: none; text-decoration: none; color: var(--ink);
-  font-family: var(--font-display); font-weight: 600; font-size: .95rem;
-  padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+.toc-bar summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  padding: 12px 0; min-height: 48px;
 }
-.days a.out { color: var(--muted); }
-.days a:hover { border-color: var(--accent); }
+.toc-bar summary::-webkit-details-marker { display: none; }
+.toc-bar summary::after {
+  content: ""; margin-left: auto; flex: none; width: 8px; height: 8px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px); transition: transform .15s;
+}
+.toc-bar[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.toc-current {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--font-display); font-weight: 600; color: var(--ink);
+}
+.toc-bar summary .toc-title { flex: none; }
+/* The open list floats over the page instead of pushing it down. */
+.toc-bar nav {
+  position: absolute; left: 0; right: 0; top: 100%;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  box-shadow: 0 12px 24px -16px rgb(0 0 0 / .35);
+  padding: 4px 16px 14px; max-height: 70vh; overflow-y: auto;
+}
+
+@media (min-width: 1100px) {
+  .wrap:has(> .page) { max-width: 68rem; }
+  .page { grid-template-columns: minmax(0, 44rem) 15rem; column-gap: 64px; justify-content: center; }
+  .page > :not(.toc-side) { grid-column: 1; }
+  .toc-bar { display: none; }
+  .toc-side {
+    display: grid; gap: 12px; align-content: start;
+    grid-column: 2; grid-row: 1 / span 3;
+    position: sticky; top: 24px; align-self: start;
+    max-height: calc(100vh - 48px); overflow-y: auto; padding-top: 40px;
+  }
+  html { scroll-padding-top: 24px; }
+}
 
 section, article { padding-block: 36px 8px; display: grid; gap: 16px; }
 .kicker { margin: 0; font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }

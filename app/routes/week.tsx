@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { data } from "react-router";
 
 import type { Route } from "./+types/week";
@@ -33,8 +34,14 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
   const dayKeys = week.days.map((d) => d.key);
   const prepDay = week.prepDay ?? "Sunday";
 
+  const toc: TocItem[] = [
+    { id: "reuse", label: "At a glance" },
+    { id: "prep", label: `${prepDay} prep` },
+    ...week.days.map((d) => ({ id: d.key, day: SHORT[d.key], label: d.title, out: Boolean(d.out) })),
+  ];
+
   return (
-    <>
+    <div className="page">
       <header className="top">
         <p className="eyebrow">
           Week {week.week} · {week.dates}
@@ -54,15 +61,7 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
         </div>
       </header>
 
-      <nav className="days" aria-label="Jump to a day">
-        <a href="#reuse">Reuse</a>
-        <a href="#prep">Prep</a>
-        {week.days.map((d) => (
-          <a key={d.key} href={`#${d.key}`} className={d.out ? "out" : undefined}>
-            {SHORT[d.key]}
-          </a>
-        ))}
-      </nav>
+      <Toc items={toc} />
 
       <main>
         <section id="reuse" aria-labelledby="reuse-h">
@@ -199,8 +198,103 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
           </p>
         )}
       </footer>
+    </div>
+  );
+}
+
+interface TocItem {
+  id: string;
+  label: string;
+  /** Short day name shown before the label, e.g. "Thu". */
+  day?: string;
+  out?: boolean;
+}
+
+/**
+ * Documentation-style "On this page" navigation. On wide screens it's a sticky
+ * list beside the content; on phones it's a sticky bar that names the current
+ * section and opens into the same list.
+ */
+function Toc({ items }: { items: TocItem[] }) {
+  const active = useActiveSection(items.map((i) => i.id));
+  const menu = useRef<HTMLDetailsElement>(null);
+  const current = items.find((i) => i.id === active);
+
+  const list = (
+    <ol className="toc-list">
+      {items.map((i) => (
+        <li key={i.id}>
+          <a
+            href={`#${i.id}`}
+            className={[i.id === active && "active", i.out && "out"].filter(Boolean).join(" ") || undefined}
+            aria-current={i.id === active ? "location" : undefined}
+          >
+            {i.day && <span className="toc-day">{i.day}</span>}
+            <span className="toc-label">{i.label}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+
+  return (
+    <>
+      <nav className="toc-side" aria-label="On this page">
+        <p className="toc-title">On this page</p>
+        {list}
+      </nav>
+      <details
+        className="toc-bar"
+        ref={menu}
+        onClick={(e) => {
+          if ((e.target as Element).closest("a") && menu.current) menu.current.open = false;
+        }}
+      >
+        <summary>
+          <span className="toc-title">On this page</span>
+          {current && (
+            <span className="toc-current">
+              {current.day ? `${current.day} · ${current.label}` : current.label}
+            </span>
+          )}
+        </summary>
+        <nav aria-label="On this page">{list}</nav>
+      </details>
     </>
   );
+}
+
+/** The id of the last section whose top has scrolled past the sticky bar. */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState(ids[0]);
+  const key = ids.join(",");
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 120) current = id;
+      }
+      // At the very bottom, the last short section can't reach the top.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = ids[ids.length - 1];
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return active;
 }
 
 function UseCells({
