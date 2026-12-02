@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { data } from "react-router";
 
 import type { Route } from "./+types/week";
@@ -67,51 +67,30 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
           <p className="kicker">At a glance</p>
           <h2 id="reuse-h">What comes back during the week</h2>
           <p className="note">{week.reuseNote}</p>
-          <div className="scroll">
-            <table className="map">
-              <thead>
-                <tr>
-                  <th scope="col" style={{ textAlign: "left" }}>
-                    Item
-                  </th>
-                  {dayKeys.map((k) =>
-                    outDays.has(k) ? (
-                      <th key={k} scope="col" className="out">
-                        {SHORT[k]}
-                        <small>you're out</small>
-                      </th>
-                    ) : (
-                      <th key={k} scope="col">
-                        {SHORT[k]}
-                      </th>
-                    ),
-                  )}
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="group">
-                  <th colSpan={8}>Made on {prepDay}</th>
-                </tr>
-                {bases.map((b) => (
-                  <tr key={b.id} className={`c-${b.color}`}>
-                    <th scope="row">
-                      <a href={`#b-${b.id}`}>{b.name}</a>
-                    </th>
-                    <UseCells uses={b.uses} dayKeys={dayKeys} outDays={outDays} />
-                  </tr>
-                ))}
-                <tr className="group">
-                  <th colSpan={8}>Bought once, used twice or more</th>
-                </tr>
+          <h3 className="map-title">Prep food</h3>
+          <ReuseTable dayKeys={dayKeys} outDays={outDays}>
+            {bases.map((b) => (
+              <tr key={b.id} className={`c-${b.color}`}>
+                <th scope="row">
+                  <a href={`#b-${b.id}`}>{b.name}</a>
+                </th>
+                <UseCells uses={b.uses} dayKeys={dayKeys} outDays={outDays} />
+              </tr>
+            ))}
+          </ReuseTable>
+          {week.fresh.length > 0 && (
+            <>
+              <h3 className="map-title">Bought once, used twice or more</h3>
+              <ReuseTable dayKeys={dayKeys} outDays={outDays}>
                 {week.fresh.map((f) => (
                   <tr key={f.name} className="c-slate">
                     <th scope="row">{f.name}</th>
                     <UseCells uses={f.uses} dayKeys={dayKeys} outDays={outDays} ring />
                   </tr>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </ReuseTable>
+            </>
+          )}
         </section>
 
         <section id="prep" aria-labelledby="prep-h">
@@ -294,6 +273,44 @@ function useActiveSection(ids: string[]) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   return active;
+}
+
+/** One reuse table: an item column, then a dot column per day in the plan's order. */
+function ReuseTable({
+  dayKeys,
+  outDays,
+  children,
+}: {
+  dayKeys: DayKey[];
+  outDays: Set<DayKey>;
+  children: ReactNode;
+}) {
+  return (
+    <div className="scroll">
+      <table className="map">
+        <thead>
+          <tr>
+            <th scope="col" style={{ textAlign: "left" }}>
+              Item
+            </th>
+            {dayKeys.map((k) =>
+              outDays.has(k) ? (
+                <th key={k} scope="col" className="out">
+                  {SHORT[k]}
+                  <small>you're out</small>
+                </th>
+              ) : (
+                <th key={k} scope="col">
+                  {SHORT[k]}
+                </th>
+              ),
+            )}
+          </tr>
+        </thead>
+        <tbody>{children}</tbody>
+      </table>
+    </div>
+  );
 }
 
 function UseCells({

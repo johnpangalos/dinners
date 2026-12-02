@@ -148,13 +148,14 @@ p { margin: 0; }
 
 /* Reuse map */
 .scroll { overflow-x: auto; margin-inline: -16px; padding-inline: 16px; }
-table.map { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .92rem; font-variant-numeric: tabular-nums; }
+table.map { table-layout: fixed; border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .92rem; font-variant-numeric: tabular-nums; }
 .map th, .map td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: center; }
 .map thead th { font-family: var(--font-display); font-weight: 600; color: var(--ink); font-size: .9rem; }
 .map thead th small { display: block; font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: .72rem; }
 .map tbody th { text-align: left; font-weight: 700; white-space: nowrap; }
 .map tbody th a { text-decoration: none; color: var(--c); }
-.map tr.group th { font-family: var(--font-body); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 18px; }
+.map thead th:first-child { width: 30%; }
+.map-title { margin-top: 24px; margin-bottom: 4px; }
 .map td.out, .map th.out { background: color-mix(in srgb, var(--muted) 7%, transparent); }
 .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--c); vertical-align: middle; }
 .dot.ring { background: transparent; border: 2px solid var(--c); }
