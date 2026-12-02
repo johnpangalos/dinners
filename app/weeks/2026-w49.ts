@@ -109,7 +109,7 @@ export default {
       key: "thu",
       kicker: "Thursday 3 Dec",
       title: "Pea soup and pancakes",
-      meta: ["1 hour, mostly simmering, alongside the prep", "Vegan for everyone"],
+      meta: ["1 hour, mostly simmering, alongside the prep", "Vegan soup, fried pork on the family's side"],
       tags: [{ label: "Oat milk & cream" }],
       everyone: [
         "Soup: 500 g dried yellow split peas (gula ärter, delade) · 1 yellow onion · 1 carrot · 1.7 l water · 1 vegetable stock cube · 1 tsp dried marjoram · ½ tsp thyme · 1 tsp smoked paprika · salt",
@@ -117,7 +117,10 @@ export default {
         "Pancakes: 3 dl flour · 6 dl oat milk · 1 tbsp sugar · ½ tsp salt · 2 tbsp melted vegan butter or oil, plus more for the pan",
         "Lingonberry or strawberry jam",
       ],
-      family: ["Whipped cream for the pancakes"],
+      family: [
+        "150 g smoked pork belly (rimmat sidfläsk) or bacon, diced and fried crisp, to stir into their soup",
+        "Whipped cream for the pancakes",
+      ],
       you: ["Whipped oat cream (the vegan whipping kind) for the pancakes, if you like"],
       steps: [
         "Rinse the peas. Put them in a big pot with the chopped onion, grated carrot, water, stock cube and herbs. Bring to the boil, skim, then simmer with the lid ajar for 50–60 min, stirring now and then, until the peas break down. Add water if it gets too thick. Season with paprika and salt.",
@@ -150,7 +153,7 @@ export default {
         "[[crema|Lime crema]], [[onion|pickled onion]]",
         "Tortilla chips on the side",
       ],
-      family: ["Grated cheese (the shared cheese)"],
+      family: ["Grated cheese (the shared cheese)", "Sour cream"],
       steps: [
         "Cook the rice and stir through the lime zest and coriander.",
         "Warm the chilli with a splash of water until hot through.",
@@ -162,7 +165,7 @@ export default {
       key: "sat",
       kicker: "Saturday 5 Dec",
       title: "Creamy mushroom and leek pasta",
-      meta: ["25 min", "Vegan for everyone except the cheese"],
+      meta: ["25 min", "Vegan base, bacon and cheese on the family's side"],
       tags: [{ label: "Oat milk & cream" }, { label: "Frozen peas" }, { label: "Family cheese" }],
       everyone: [
         "4 portions pasta (penne or tagliatelle, egg-free)",
@@ -172,7 +175,10 @@ export default {
         "Pepper, parsley",
       ],
       you: ["Nutritional yeast on top"],
-      family: ["Grated parmesan (the shared cheese)"],
+      family: [
+        "Grated parmesan (the shared cheese)",
+        "150 g bacon or pancetta, fried crisp in a separate pan and scattered over their pasta",
+      ],
       steps: [
         "Move the last 350 g of formbar färs from the freezer to the fridge for Sunday's dumplings.",
         "Cook the pasta. Save 1 dl of the pasta water.",
@@ -198,6 +204,9 @@ export default {
         "Oil and water for pan-frying",
         "[[sauce|½ the soy-vinegar sauce]] with [[scallion|ginger-scallion oil]] for dipping, plus chilli crisp",
         "Smashed cucumber: 1 cucumber, 1 tsp salt, 1 tsp sugar, a splash of rice vinegar, a few drops of sesame oil",
+      ],
+      family: [
+        "Optional second batch: 300 g pork mince with the same seasonings, ¼ more cabbage and 1 more spring onion, for about 25 pork dumplings. Fold and cook them separately from the vegan ones.",
       ],
       steps: [
         "Thaw the wrappers under a damp tea towel. Finely chop the cabbage, toss with ½ tsp salt and leave 10 min, then squeeze out as much water as you can.",
@@ -230,7 +239,7 @@ export default {
         "A salad of cucumber, tomatoes and leaves with lime juice and oil",
       ],
       you: ["A drizzle of olive oil or a knob of vegan butter in the potato"],
-      family: ["Grated cheese (the shared cheese), butter"],
+      family: ["Grated cheese (the shared cheese), butter", "Sour cream"],
       steps: [
         "Oven to 220°C. Prick the potatoes, rub with oil and salt and bake 50–60 min until soft inside. (Or microwave 8 min first and then bake 20 min.)",
         "Warm the chilli.",
@@ -242,7 +251,7 @@ export default {
       key: "tue",
       kicker: "Tuesday 8 Dec",
       title: "Sesame noodles with crispy tofu and cabbage",
-      meta: ["25 min", "Vegan for everyone"],
+      meta: ["25 min", "Vegan base, fried eggs for the family"],
       tags: [
         { base: "scallion", label: "Ginger-scallion oil" },
         { base: "sauce", label: "Soy-vinegar sauce · ½" },
@@ -257,18 +266,20 @@ export default {
         "[[scallion|Ginger-scallion oil]] · toasted sesame seeds",
         "Any leftover dumplings from Sunday",
       ],
+      family: ["A fried egg each on top, with runny yolks"],
       steps: [
         "Press the tofu dry, cube it, toss with cornflour and a pinch of salt and fry in the oil until crisp on all sides, 8–10 min.",
         "Cook the noodles. Whisk the soy-vinegar sauce with the peanut butter and a splash of noodle water.",
         "Stir-fry the cabbage, carrot and broccoli in a hot pan for 3–4 min, so they still have some bite. Warm any leftover dumplings in the same pan.",
         "Toss noodles, veg and sauce together. Top with tofu, ginger-scallion oil and sesame seeds.",
+        "Fry the family's eggs in the tofu pan and put one on each of their bowls.",
       ],
     },
     {
       key: "wed",
       kicker: "Wednesday 9 Dec",
       title: "Red lentil and coconut dal with rice",
-      meta: ["35 min, 10 hands-on", "Vegan for everyone"],
+      meta: ["35 min, 10 hands-on", "Vegan dal, chicken on the family's side"],
       tags: [
         { base: "scallion", label: "Ginger-scallion oil" },
         { base: "onion", label: "Pickled onion" },
@@ -283,7 +294,11 @@ export default {
         "4 portions basmati rice",
         "[[scallion|Ginger-scallion oil]] to spoon over, [[onion|pickled onion]], coriander",
       ],
-      family: ["Naan bread", "A dollop of natural yoghurt"],
+      family: [
+        "400 g chicken thigh fillets, cut in pieces, browned in a separate pan and simmered for the last 10 min in a ladle of the dal",
+        "Naan bread",
+        "A dollop of natural yoghurt",
+      ],
       steps: [
         "Cook the rice.",
         "Soften the onion, garlic and ginger in the oil, 5 min. Fry in the spices for 30 seconds.",
