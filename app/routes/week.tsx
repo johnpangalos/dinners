@@ -35,7 +35,6 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
   const prepDay = week.prepDay ?? "Sunday";
 
   const toc: TocItem[] = [
-    { id: "reuse", label: "At a glance" },
     { id: "prep", label: `${prepDay} prep` },
     ...week.days.map((d) => ({ id: d.key, day: SHORT[d.key], label: d.title, out: Boolean(d.out) })),
   ];
@@ -211,7 +210,7 @@ interface TocItem {
 }
 
 /**
- * Documentation-style "On this page" navigation. On wide screens it's a sticky
+ * Documentation-style "Skip to a day" navigation. On wide screens it's a sticky
  * list beside the content; on phones it's a sticky bar that names the current
  * section and opens into the same list.
  */
@@ -239,8 +238,8 @@ function Toc({ items }: { items: TocItem[] }) {
 
   return (
     <>
-      <nav className="toc-side" aria-label="On this page">
-        <p className="toc-title">On this page</p>
+      <nav className="toc-side" aria-label="Skip to a day">
+        <p className="toc-title">Skip to a day</p>
         {list}
       </nav>
       <details
@@ -251,28 +250,28 @@ function Toc({ items }: { items: TocItem[] }) {
         }}
       >
         <summary>
-          <span className="toc-title">On this page</span>
+          <span className="toc-title">Skip to a day</span>
           {current && (
             <span className="toc-current">
               {current.day ? `${current.day} · ${current.label}` : current.label}
             </span>
           )}
         </summary>
-        <nav aria-label="On this page">{list}</nav>
+        <nav aria-label="Skip to a day">{list}</nav>
       </details>
     </>
   );
 }
 
-/** The id of the last section whose top has scrolled past the sticky bar. */
+/** The id of the last section whose top has scrolled past the sticky bar, if any. */
 function useActiveSection(ids: string[]) {
-  const [active, setActive] = useState(ids[0]);
+  const [active, setActive] = useState<string | undefined>(undefined);
   const key = ids.join(",");
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
-      let current = ids[0];
+      let current: string | undefined;
       for (const id of ids) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= 120) current = id;
