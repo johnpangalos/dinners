@@ -1,0 +1,297 @@
+import type { Week } from "~/lib/week";
+
+export default {
+  year: 2026,
+  week: 49,
+  prepDay: "Thursday",
+  dates: "Thursday 3 to Wednesday 9 December",
+  lede: "A Thursday-to-Wednesday week. It opens with Thursday's pea soup and pancakes, has a dumpling-folding Sunday, and uses one pack of Anamma formbar vegofärs for the chilli and the dumpling filling. Every dinner has a vegan base for everyone, with add-ons for the family on the side. The coloured tags show where a Thursday base comes back later in the week.",
+  reuseNote:
+    "Five bases made on Thursday and five things bought once each show up on several nights. One 850 g pack of formbar vegofärs covers the chilli (500 g) and Sunday's dumplings (350 g).",
+
+  prep: {
+    kicker: "Thursday 3 Dec · about 1 hour, while the soup simmers",
+    intro:
+      "Everything here is vegan. Do it on Thursday afternoon with the pea soup on the stove. The 500 g of färs for the chilli goes from the freezer to the fridge on Wednesday night, so it's thawed by Thursday.",
+    steps: [
+      "Start the pea soup first (see Thursday), so it simmers through the rest of the prep.",
+      "Chop all the onions and garlic in one go (chilli and pickled onion).",
+      "Start the chilli with the thawed färs and let it simmer.",
+      "Make the pickled onion.",
+      "Grate the ginger and slice the spring onions. Make the ginger-scallion oil, then stir together the soy-vinegar sauce.",
+      "Stir together the lime crema.",
+      "Split the chilli into 2 containers: one for the fridge, one for the freezer.",
+      "Cool everything quickly and store as below. Then make the pancakes for dinner.",
+    ],
+    storageNote:
+      "Cooked food keeps 3–4 days in the fridge, so Monday's half of the chilli goes in the freezer and moves to the fridge on Sunday night. The cooked chilli is fine to freeze. The other 350 g of raw färs stays frozen until Saturday night, because thawed färs shouldn't go back in the freezer.",
+  },
+
+  bases: [
+    {
+      id: "chilli",
+      name: "Chilli sin carne",
+      color: "red",
+      used: "Used **Fri** and **Mon**",
+      ingredients:
+        "500 g Anamma formbar vegofärs, thawed · 2 yellow onions · 3 garlic cloves · 2 tbsp oil · 2 tsp cumin · 2 tsp smoked paprika · 1 tsp oregano · 1 tsp chilli flakes (less for the kids) · 2 tbsp tomato paste · 2 cans crushed tomatoes (400 g) · 2 cans kidney or black beans (400 g), drained · 1 vegetable stock cube · 1 dl water · 1 tbsp soy sauce · 1 tsp cocoa or a square of dark chocolate · salt · pepper",
+      method:
+        "Soften the onion and garlic in the oil, about 5 min. Add the färs and fry, breaking it into crumbs, until browned, 5–7 min. Fry in the spices and paste for a minute, then add tomatoes, beans, stock cube, water, soy and cocoa. Simmer 25 min and season. Split into 2 containers: one for the fridge, one for the freezer.",
+      uses: { fri: "½", mon: "½" },
+      store: "½ fridge, ½ freezer",
+      moveToFridge: "Freezer half: Sunday night",
+    },
+    {
+      id: "scallion",
+      name: "Ginger-scallion oil",
+      color: "green",
+      used: "Used **Sun**, **Tue** and **Wed**",
+      ingredients:
+        "1 bunch spring onions · a thumb of ginger (about 40 g) · 1 tsp salt · 1½ dl neutral oil",
+      method:
+        "Slice the spring onions very thinly and grate the ginger. Put them in a heatproof bowl with the salt. Heat the oil until it shimmers and pour it over carefully (it sizzles). Stir and cool. Keeps about a week in the fridge.",
+      uses: { sun: true, tue: true, wed: true },
+      store: "Fridge, jar",
+      moveToFridge: "–",
+    },
+    {
+      id: "sauce",
+      name: "Soy-vinegar sauce",
+      color: "amber",
+      used: "Used **Sun** and **Tue**",
+      ingredients:
+        "1 dl soy sauce · ¾ dl rice vinegar (or Chinkiang black vinegar) · 2 tbsp sugar · 1 garlic clove, grated · 1 tsp sesame oil · chilli crisp to taste, on the side",
+      method:
+        "Stir until the sugar dissolves and keep in a jar. Half is Sunday's dipping sauce and the rest dresses Tuesday's noodles.",
+      uses: { sun: "½", tue: "½" },
+      store: "Fridge, jar",
+      moveToFridge: "–",
+    },
+    {
+      id: "onion",
+      name: "Pickled red onion",
+      color: "magenta",
+      used: "Used **Fri**, **Mon** and **Wed**",
+      ingredients:
+        "1 red onion · 1 dl apple cider vinegar · 1 dl warm water · 1 tsp sugar · ½ tsp salt",
+      method:
+        "Slice thinly. Stir the vinegar, water, sugar and salt until dissolved, pour over and cover. Keeps about 2 weeks in the fridge.",
+      uses: { fri: true, mon: true, wed: true },
+      store: "Fridge",
+      moveToFridge: "–",
+    },
+    {
+      id: "crema",
+      name: "Lime crema",
+      color: "teal",
+      used: "Used **Fri** and **Mon**",
+      ingredients:
+        "3 dl plain oat yoghurt (or vegan crème fraîche) · zest and juice of 1 lime · 1 small garlic clove, grated · ½ tsp salt",
+      method: "Stir together and keep in a jar. Keeps 4–5 days.",
+      uses: { fri: true, mon: true },
+      store: "Fridge",
+      moveToFridge: "–",
+    },
+  ],
+
+  fresh: [
+    { name: "Napa cabbage (salladskål)", uses: { sun: true, tue: true } },
+    { name: "Oat milk & oat cream", uses: { thu: true, sat: true } },
+    { name: "Coriander", uses: { fri: true, mon: true, wed: true } },
+    { name: "Limes", uses: { fri: true, mon: true, wed: true } },
+    { name: "Family cheese", uses: { fri: true, sat: true, mon: true } },
+  ],
+
+  days: [
+    {
+      key: "thu",
+      kicker: "Thursday 3 Dec",
+      title: "Pea soup and pancakes",
+      meta: ["1 hour, mostly simmering, alongside the prep", "Vegan for everyone"],
+      tags: [{ label: "Oat milk & cream" }],
+      everyone: [
+        "Soup: 500 g dried yellow split peas (gula ärter, delade) · 1 yellow onion · 1 carrot · 1.7 l water · 1 vegetable stock cube · 1 tsp dried marjoram · ½ tsp thyme · 1 tsp smoked paprika · salt",
+        "Swedish mustard on the side",
+        "Pancakes: 3 dl flour · 6 dl oat milk · 1 tbsp sugar · ½ tsp salt · 2 tbsp melted vegan butter or oil, plus more for the pan",
+        "Lingonberry or strawberry jam",
+      ],
+      family: ["Whipped cream for the pancakes"],
+      you: ["Whipped oat cream (the vegan whipping kind) for the pancakes, if you like"],
+      steps: [
+        "Rinse the peas. Put them in a big pot with the chopped onion, grated carrot, water, stock cube and herbs. Bring to the boil, skim, then simmer with the lid ajar for 50–60 min, stirring now and then, until the peas break down. Add water if it gets too thick. Season with paprika and salt.",
+        "Do the rest of the prep while it simmers.",
+        "Whisk the pancake batter: flour, sugar, salt and half the oat milk until smooth, then the rest of the milk and the butter. Rest 10 min.",
+        "Fry thin pancakes in a hot buttered pan, about 1 min a side.",
+        "Serve the soup with mustard, then the pancakes with jam and cream.",
+      ],
+    },
+    {
+      key: "fri",
+      kicker: "Friday 4 Dec",
+      title: "Chilli burrito bowls",
+      meta: ["20 min", "Anamma formbar vegofärs"],
+      tags: [
+        { base: "chilli", label: "Chilli · ½" },
+        { base: "crema", label: "Lime crema" },
+        { base: "onion", label: "Pickled onion" },
+        { label: "Coriander" },
+        { label: "Lime" },
+        { label: "Family cheese" },
+      ],
+      everyone: [
+        "[[chilli|½ the chilli]]",
+        "4 portions rice, cooked with the zest of ½ lime and a handful of chopped coriander",
+        "1 can sweetcorn, 2 avocados, ½ lime, salt",
+        "Shredded iceberg or romaine, 1 jar salsa",
+        "[[crema|Lime crema]], [[onion|pickled onion]]",
+        "Tortilla chips on the side",
+      ],
+      family: ["Grated cheese (the shared cheese)"],
+      steps: [
+        "Cook the rice and stir through the lime zest and coriander.",
+        "Warm the chilli with a splash of water until hot through.",
+        "Dice the avocados with lime and salt. Drain and warm the corn.",
+        "Set everything out and let everyone build their own bowl.",
+      ],
+    },
+    {
+      key: "sat",
+      kicker: "Saturday 5 Dec",
+      title: "Creamy mushroom and leek pasta",
+      meta: ["25 min", "Vegan for everyone except the cheese"],
+      tags: [{ label: "Oat milk & cream" }, { label: "Family cheese" }],
+      everyone: [
+        "4 portions pasta (penne or tagliatelle, egg-free)",
+        "500 g mushrooms · 1 leek · 2 garlic cloves · 2 tbsp olive oil",
+        "2½ dl oat cooking cream · 1 vegetable stock cube · 1 tsp dried thyme · 1 tbsp soy sauce · a squeeze of lemon",
+        "Baby spinach, 2 handfuls",
+        "Pepper, parsley",
+      ],
+      you: ["Nutritional yeast on top"],
+      family: ["Grated parmesan (the shared cheese)"],
+      steps: [
+        "Move the last 350 g of formbar färs from the freezer to the fridge for Sunday's dumplings.",
+        "Cook the pasta. Save 1 dl of the pasta water.",
+        "Fry the sliced mushrooms hard in the oil until browned, 6–8 min. Add the sliced leek and garlic and soften, 3 min.",
+        "Add the cream, crumbled stock cube, thyme and soy and simmer 3 min. Stir in the spinach and lemon.",
+        "Toss the pasta through with a splash of pasta water and top with cheese or nutritional yeast.",
+      ],
+    },
+    {
+      key: "sun",
+      kicker: "Sunday 6 Dec",
+      title: "Dumplings",
+      meta: ["1½ hours, a lot of it folding together", "Anamma formbar vegofärs"],
+      tags: [
+        { base: "scallion", label: "Ginger-scallion oil" },
+        { base: "sauce", label: "Soy-vinegar sauce · ½" },
+        { label: "Napa cabbage" },
+      ],
+      everyone: [
+        "Filling: 350 g Anamma formbar vegofärs (to the fridge Saturday night) · ¼ napa cabbage (about 250 g) · 150 g shiitake or regular mushrooms · 2 spring onions · 1 tbsp grated ginger · 1 garlic clove · 2 tbsp soy sauce · 1 tbsp sesame oil · 1 tsp sugar · ½ tsp white pepper",
+        "40–50 round dumpling wrappers (frozen, from the Asian shop; check they're egg-free)",
+        "Oil and water for pan-frying",
+        "[[sauce|½ the soy-vinegar sauce]] with [[scallion|ginger-scallion oil]] for dipping, plus chilli crisp",
+        "Smashed cucumber: 1 cucumber, 1 tsp salt, 1 tsp sugar, a splash of rice vinegar, a few drops of sesame oil",
+      ],
+      steps: [
+        "Thaw the wrappers under a damp tea towel. Finely chop the cabbage, toss with ½ tsp salt and leave 10 min, then squeeze out as much water as you can.",
+        "Finely chop the mushrooms and spring onions. Mix them with the cabbage, färs, ginger, garlic, soy, sesame oil, sugar and pepper until it holds together.",
+        "Put a heaped teaspoon of filling on each wrapper, wet the edge, fold in half and pleat or pinch shut. Keep the finished ones under a towel.",
+        "Smash the cucumber with the flat of a knife, cut into chunks and toss with the salt, sugar, vinegar and sesame oil.",
+        "Pan-fry in batches: brown the bottoms in 1 tbsp oil, 2 min. Add ½ dl water, cover and steam 5–6 min until the water's gone, then uncover to crisp up again.",
+        "Move the freezer half of the chilli to the fridge for Monday.",
+      ],
+      note: "Any dumplings you don't eat can be cooked and kept in the fridge for Tuesday's noodles. Cook them first, because the raw filling shouldn't be frozen.",
+    },
+    {
+      key: "mon",
+      kicker: "Monday 7 Dec",
+      title: "Chilli-loaded baked potatoes",
+      meta: ["1 hour, 10 min hands-on", "Anamma formbar vegofärs"],
+      tags: [
+        { base: "chilli", label: "Chilli · ½" },
+        { base: "crema", label: "Lime crema" },
+        { base: "onion", label: "Pickled onion" },
+        { label: "Coriander" },
+        { label: "Lime" },
+        { label: "Family cheese" },
+      ],
+      everyone: [
+        "4 large baking potatoes, oil, salt",
+        "[[chilli|The other ½ of the chilli]] (to the fridge Sunday night)",
+        "[[crema|Lime crema]], [[onion|pickled onion]], coriander",
+        "A green salad with lime juice and oil",
+      ],
+      you: ["A drizzle of olive oil or a knob of vegan butter in the potato"],
+      family: ["Grated cheese (the shared cheese), butter"],
+      steps: [
+        "Oven to 220°C. Prick the potatoes, rub with oil and salt and bake 50–60 min until soft inside. (Or microwave 8 min first and then bake 20 min.)",
+        "Warm the chilli.",
+        "Split the potatoes open, fluff the insides, add butter or oil and spoon over the chilli.",
+        "Top with cheese for the family, then crema, pickled onion and coriander. Serve with the salad.",
+      ],
+    },
+    {
+      key: "tue",
+      kicker: "Tuesday 8 Dec",
+      title: "Sesame noodles with crispy tofu and cabbage",
+      meta: ["25 min", "Vegan for everyone"],
+      tags: [
+        { base: "scallion", label: "Ginger-scallion oil" },
+        { base: "sauce", label: "Soy-vinegar sauce · ½" },
+        { label: "Napa cabbage" },
+      ],
+      everyone: [
+        "4 portions wheat noodles (egg-free) or udon",
+        "400 g firm tofu · 2 tbsp cornflour · 2 tbsp oil",
+        "The rest of the napa cabbage, sliced · 1 carrot, in matchsticks",
+        "[[sauce|The other ½ of the soy-vinegar sauce]] · 2 tbsp peanut butter or tahini",
+        "[[scallion|Ginger-scallion oil]] · toasted sesame seeds",
+        "Any leftover dumplings from Sunday",
+      ],
+      steps: [
+        "Press the tofu dry, cube it, toss with cornflour and a pinch of salt and fry in the oil until crisp on all sides, 8–10 min.",
+        "Cook the noodles. Whisk the soy-vinegar sauce with the peanut butter and a splash of noodle water.",
+        "Stir-fry the cabbage and carrot in a hot pan for 2–3 min, so they still have some bite. Warm any leftover dumplings in the same pan.",
+        "Toss noodles, veg and sauce together. Top with tofu, ginger-scallion oil and sesame seeds.",
+      ],
+    },
+    {
+      key: "wed",
+      kicker: "Wednesday 9 Dec",
+      title: "Red lentil and coconut dal with rice",
+      meta: ["35 min, 10 hands-on", "Vegan for everyone"],
+      tags: [
+        { base: "scallion", label: "Ginger-scallion oil" },
+        { base: "onion", label: "Pickled onion" },
+        { label: "Coriander" },
+        { label: "Lime" },
+      ],
+      everyone: [
+        "3 dl red lentils · 1 can coconut milk (400 ml) · 6 dl water · 1 vegetable stock cube",
+        "1 yellow onion · 2 garlic cloves · 1 tbsp grated ginger · 2 tbsp oil",
+        "2 tsp garam masala or curry powder · 1 tsp turmeric · 1 tsp cumin · 1 can crushed tomatoes (400 g)",
+        "2 handfuls baby spinach · juice of ½ lime · salt",
+        "4 portions basmati rice",
+        "[[scallion|Ginger-scallion oil]] to spoon over, [[onion|pickled onion]], coriander",
+      ],
+      family: ["Naan bread", "A dollop of natural yoghurt"],
+      steps: [
+        "Cook the rice.",
+        "Soften the onion, garlic and ginger in the oil, 5 min. Fry in the spices for 30 seconds.",
+        "Add the rinsed lentils, tomatoes, coconut milk, water and stock cube. Simmer 20–25 min, stirring now and then, until the lentils have broken down.",
+        "Stir in the spinach and lime juice and season.",
+        "Serve over rice with a spoonful of ginger-scallion oil, pickled onion and coriander.",
+      ],
+    },
+  ],
+
+  source: {
+    by: "Anamma's",
+    title: "Formbar vegofärs",
+    url: "https://www.anamma.eu/produkt/formbar-vegofars/",
+    note: "used for the chilli and the dumpling filling, for one vegan and a non-vegan family.",
+  },
+  servings: "Quantities are for 4: 1 vegan and 3 family portions.",
+} satisfies Week;

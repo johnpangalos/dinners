@@ -2,7 +2,7 @@ import { data } from "react-router";
 
 import type { Route } from "./+types/week";
 import { Rich } from "~/components/rich";
-import { DAY_KEYS, type Base, type Day, type DayKey, type ListItem, type Uses } from "~/lib/week";
+import { type Base, type Day, type DayKey, type ListItem, type Uses } from "~/lib/week";
 import { getWeek, listWeeks } from "~/weeks";
 
 const SHORT: Record<DayKey, string> = {
@@ -29,6 +29,9 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
   const { slug, week, weeks } = loaderData;
   const { bases } = week;
   const outDays = new Set(week.days.filter((d) => d.out).map((d) => d.key));
+  // Columns follow the plan's own day order, so a week can start on any day.
+  const dayKeys = week.days.map((d) => d.key);
+  const prepDay = week.prepDay ?? "Sunday";
 
   return (
     <>
@@ -73,7 +76,7 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
                   <th scope="col" style={{ textAlign: "left" }}>
                     Item
                   </th>
-                  {DAY_KEYS.map((k) =>
+                  {dayKeys.map((k) =>
                     outDays.has(k) ? (
                       <th key={k} scope="col" className="out">
                         {SHORT[k]}
@@ -89,14 +92,14 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
               </thead>
               <tbody>
                 <tr className="group">
-                  <th colSpan={8}>Made on Sunday</th>
+                  <th colSpan={8}>Made on {prepDay}</th>
                 </tr>
                 {bases.map((b) => (
                   <tr key={b.id} className={`c-${b.color}`}>
                     <th scope="row">
                       <a href={`#b-${b.id}`}>{b.name}</a>
                     </th>
-                    <UseCells uses={b.uses} outDays={outDays} />
+                    <UseCells uses={b.uses} dayKeys={dayKeys} outDays={outDays} />
                   </tr>
                 ))}
                 <tr className="group">
@@ -105,7 +108,7 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
                 {week.fresh.map((f) => (
                   <tr key={f.name} className="c-slate">
                     <th scope="row">{f.name}</th>
-                    <UseCells uses={f.uses} outDays={outDays} ring />
+                    <UseCells uses={f.uses} dayKeys={dayKeys} outDays={outDays} ring />
                   </tr>
                 ))}
               </tbody>
@@ -115,7 +118,7 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
 
         <section id="prep" aria-labelledby="prep-h">
           <p className="kicker">{week.prep.kicker}</p>
-          <h2 id="prep-h">Sunday prep</h2>
+          <h2 id="prep-h">{prepDay} prep</h2>
           <p>{week.prep.intro}</p>
 
           <div className="bases">
@@ -200,8 +203,18 @@ export default function WeekPage({ loaderData }: Route.ComponentProps) {
   );
 }
 
-function UseCells({ uses, outDays, ring }: { uses: Uses; outDays: Set<DayKey>; ring?: boolean }) {
-  return DAY_KEYS.map((k) => {
+function UseCells({
+  uses,
+  dayKeys,
+  outDays,
+  ring,
+}: {
+  uses: Uses;
+  dayKeys: DayKey[];
+  outDays: Set<DayKey>;
+  ring?: boolean;
+}) {
+  return dayKeys.map((k) => {
     const use = uses[k];
     return (
       <td key={k} className={outDays.has(k) ? "out" : undefined}>
